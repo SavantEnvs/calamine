@@ -1,0 +1,9 @@
+project: savantenvs/calamine
+target: fuzz_vba
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_vba/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_vba
+    libfuzzer: true
+    timeout: 10

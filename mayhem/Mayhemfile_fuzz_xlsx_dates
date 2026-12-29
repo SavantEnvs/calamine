@@ -1,0 +1,9 @@
+project: savantenvs/calamine
+target: fuzz_xlsx_dates
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_xlsx_dates/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_xlsx_dates
+    libfuzzer: true
+    timeout: 10

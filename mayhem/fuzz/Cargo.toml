@@ -1,0 +1,60 @@
+[package]
+name = "calamine-mayhem-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.calamine]
+path = "../.."
+features = ["chrono", "picture"]
+
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "fuzz_all"
+path = "fuzz_targets/fuzz_all.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "fuzz_xls"
+path = "fuzz_targets/fuzz_xls.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "fuzz_xlsb"
+path = "fuzz_targets/fuzz_xlsb.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "fuzz_ods"
+path = "fuzz_targets/fuzz_ods.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "fuzz_auto"
+path = "fuzz_targets/fuzz_auto.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "fuzz_vba"
+path = "fuzz_targets/fuzz_vba.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "fuzz_xlsx_dates"
+path = "fuzz_targets/fuzz_xlsx_dates.rs"
+test = false
+doc = false
